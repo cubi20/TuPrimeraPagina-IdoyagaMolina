@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nueva Categoría | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title mb-4">Nueva categoría</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    {% for campo in form %}
+                        <div class="mb-3">
+                            <label class="form-label">{{ campo.label }}</label>
+                            {{ campo }}
+                            {% if campo.errors %}<div class="text-danger small">{{ campo.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a href="{% url 'lista_categorias' %}" class="btn btn-outline-light">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

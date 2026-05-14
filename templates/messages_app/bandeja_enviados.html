@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titulo %}Enviados | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📤 Enviados</h2>
+    <div>
+        <a href="{% url 'enviar_mensaje' %}" class="btn btn-primary">+ Nuevo mensaje</a>
+        <a href="{% url 'bandeja_entrada' %}" class="btn btn-outline-light">Entrada</a>
+    </div>
+</div>
+
+{% if mensajes %}
+    <div class="list-group">
+        {% for m in mensajes %}
+            <a href="{% url 'ver_mensaje' m.pk %}" class="list-group-item list-group-item-action bg-dark text-light border-secondary">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ m.asunto }}</strong>
+                    <small class="text-muted">{{ m.fecha|date:"d/m/Y H:i" }}</small>
+                </div>
+                <small class="text-muted">Para: {{ m.destinatario.username }}</small>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-secondary">No enviaste mensajes todavía.</div>
+{% endif %}
+{% endblock %}

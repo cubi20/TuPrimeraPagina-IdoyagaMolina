@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registrarse | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title mb-4">Crear cuenta</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    {% for campo in form %}
+                        <div class="mb-3">
+                            <label class="form-label">{{ campo.label }}</label>
+                            {{ campo }}
+                            {% if campo.help_text %}<small class="text-muted d-block">{{ campo.help_text|safe }}</small>{% endif %}
+                            {% if campo.errors %}<div class="text-danger small">{{ campo.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+                </form>
+                <p class="text-center mt-3 mb-0 small text-muted">
+                    ¿Ya tenés cuenta? <a href="{% url 'login' %}">Ingresá</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

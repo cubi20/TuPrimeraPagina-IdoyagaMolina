@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ post.titulo }} | CyberBlog{% endblock %}
+
+{% block contenido %}
+<article class="card mb-4">
+    {% if post.imagen %}
+        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-height: 400px; object-fit: cover;">
+    {% endif %}
+    <div class="card-body">
+        <h1 class="card-title">{{ post.titulo }}</h1>
+        {% if post.subtitulo %}<p class="text-muted lead">{{ post.subtitulo }}</p>{% endif %}
+
+        <p class="text-muted small">
+            ✍️ <a href="#">{{ post.autor.username }}</a> · 📅 {{ post.fecha_publicacion|date:"d/m/Y" }}
+            {% if post.categoria %} · <span class="badge badge-categoria">{{ post.categoria.nombre }}</span>{% endif %}
+        </p>
+
+        <hr class="border-secondary">
+
+        <div class="post-contenido">
+            {{ post.contenido|safe }}
+        </div>
+
+        {% if user == post.autor %}
+            <hr class="border-secondary">
+            <a href="{% url 'editar_post' post.pk %}" class="btn btn-outline-light btn-sm">Editar</a>
+            <a href="{% url 'borrar_post' post.pk %}" class="btn btn-outline-danger btn-sm">Borrar</a>
+        {% endif %}
+    </div>
+</article>
+
+<section class="card">
+    <div class="card-body">
+        <h4>Comentarios ({{ post.comentarios.count }})</h4>
+
+        {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'agregar_comentario' post.pk %}" class="mb-4">
+                {% csrf_token %}
+                {{ form_comentario.texto }}
+                <button type="submit" class="btn btn-primary btn-sm mt-2">Comentar</button>
+            </form>
+        {% else %}
+            <p class="text-muted small"><a href="{% url 'login' %}">Iniciá sesión</a> para comentar.</p>
+        {% endif %}
+
+        {% for comentario in post.comentarios.all %}
+            <div class="border-bottom border-secondary py-2">
+                <strong>{{ comentario.autor.username }}</strong>
+                <small class="text-muted">· {{ comentario.fecha|date:"d/m/Y H:i" }}</small>
+                <p class="mb-0 mt-1">{{ comentario.texto }}</p>
+            </div>
+        {% empty %}
+            <p class="text-muted small">No hay comentarios todavía.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}About | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Acerca de mí</h2>
+                <p>
+                    Soy <strong>Agustín Idoyaga Molina</strong>, estudiante de la Licenciatura en
+                    Ciberseguridad de la Universidad de Palermo y de la Diplomatura de Python en CoderHouse.
+                </p>
+                <p>
+                    Este blog es mi proyecto final de la diplomatura. Está pensado como un espacio para compartir
+                    contenido sobre <em>pentesting</em>, <em>OSINT</em>, análisis de malware y todo lo que pase
+                    por la intersección entre desarrollo y ciberseguridad.
+                </p>
+                <p>
+                    Stack técnico del proyecto: Django 5 + CKEditor + SQLite + Bootstrap 5.
+                    Arquitectura MVT con herencia de plantillas, autenticación de usuarios, y mensajería interna.
+                </p>
+                <hr class="border-secondary">
+                <p class="mb-1"><strong>GitHub:</strong> <a href="https://github.com/cubi20">github.com/cubi20</a></p>
+                <p class="mb-0"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/agustin-idoyaga-molina-386696290">agustin-idoyaga-molina</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}Categorías | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Categorías</h2>
+    <a href="{% url 'crear_categoria' %}" class="btn btn-primary">+ Nueva categoría</a>
+</div>
+
+{% if categorias %}
+    <div class="row g-3">
+        {% for cat in categorias %}
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ cat.nombre }}</h5>
+                    <p class="card-text">{{ cat.descripcion|default:"Sin descripción." }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-secondary">No hay categorías cargadas.</div>
+{% endif %}
+{% endblock %}

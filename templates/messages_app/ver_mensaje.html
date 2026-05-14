@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ mensaje.asunto }} | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">{{ mensaje.asunto }}</h2>
+                <p class="text-muted small">
+                    De: <strong>{{ mensaje.remitente.username }}</strong> ·
+                    Para: <strong>{{ mensaje.destinatario.username }}</strong> ·
+                    {{ mensaje.fecha|date:"d/m/Y H:i" }}
+                </p>
+                <hr class="border-secondary">
+                <p style="white-space: pre-wrap;">{{ mensaje.cuerpo }}</p>
+
+                <a href="{% url 'bandeja_entrada' %}" class="btn btn-outline-light mt-3">Volver</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

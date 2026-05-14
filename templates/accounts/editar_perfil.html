@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar perfil | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title mb-4">Editar perfil</h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <h5>Datos personales</h5>
+                    {% for campo in form_user %}
+                        <div class="mb-3">
+                            <label class="form-label">{{ campo.label }}</label>
+                            {{ campo }}
+                            {% if campo.errors %}<div class="text-danger small">{{ campo.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <hr class="border-secondary">
+
+                    <h5>Perfil</h5>
+                    {% for campo in form_profile %}
+                        <div class="mb-3">
+                            <label class="form-label">{{ campo.label }}</label>
+                            {{ campo }}
+                            {% if campo.errors %}<div class="text-danger small">{{ campo.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a href="{% url 'perfil' %}" class="btn btn-outline-light">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block titulo %}Perfil | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body text-center">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" class="avatar-grande mb-3" alt="avatar">
+                {% else %}
+                    <div class="avatar-grande mb-3 mx-auto" style="background:#30363d; display:flex; align-items:center; justify-content:center; font-size:2.5rem;">👤</div>
+                {% endif %}
+
+                <h2 class="card-title">{{ user.get_full_name|default:user.username }}</h2>
+                <p class="text-muted">@{{ user.username }} · {{ user.email }}</p>
+
+                {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
+
+                <div class="text-start mt-4">
+                    {% if profile.link %}<p><strong>Link:</strong> <a href="{{ profile.link }}">{{ profile.link }}</a></p>{% endif %}
+                    {% if profile.fecha_nacimiento %}<p><strong>Cumpleaños:</strong> {{ profile.fecha_nacimiento|date:"d/m/Y" }}</p>{% endif %}
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'editar_perfil' %}" class="btn btn-primary">Editar perfil</a>
+                    <a href="{% url 'cambiar_password' %}" class="btn btn-outline-light">Cambiar contraseña</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

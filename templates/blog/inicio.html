@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio | CyberBlog{% endblock %}
+
+{% block contenido %}
+<div class="text-center mb-5">
+    <h1 class="display-4">🔐 CyberBlog</h1>
+    <p class="lead text-muted">Posts sobre ciberseguridad, pentesting y OSINT.</p>
+    <a href="{% url 'post_list' %}" class="btn btn-outline-light mt-2">Ver todos los posts</a>
+</div>
+
+<h3 class="mb-3">Últimos posts</h3>
+
+{% if posts %}
+    <div class="row g-4">
+        {% for post in posts %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="post-img">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.titulo }}</h5>
+                    {% if post.subtitulo %}<p class="text-muted small">{{ post.subtitulo }}</p>{% endif %}
+                    <p class="text-muted small mb-2">
+                        ✍️ {{ post.autor.username }}
+                        {% if post.categoria %} · <span class="badge badge-categoria">{{ post.categoria.nombre }}</span>{% endif %}
+                    </p>
+                    <a href="{% url 'detalle_post' post.pk %}" class="btn btn-sm btn-outline-light">Leer más</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-secondary">
+        No hay páginas aún.
+        {% if user.is_authenticated %}<a href="{% url 'crear_post' %}">Creá el primer post</a>.{% endif %}
+    </div>
+{% endif %}
+{% endblock %}
